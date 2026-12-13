@@ -1,56 +1,129 @@
-# Welcome to your Expo app 👋
+<div align="center">
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+<img src="https://raw.githubusercontent.com/jatinpathania/AI-Driven-Recipe-and-Diet-Planning-Assistant/main/app/logo.png" alt="FlavourAI" width="420" />
 
-## Get started
+# FlavourAI Mobile
 
-1. Install dependencies
+### Your AI chef, in your pocket
 
-   ```bash
-   npm install
-   ```
+The native Android & iOS app for [FlavourAI](https://github.com/jatinpathania/AI-Driven-Recipe-and-Diet-Planning-Assistant) — the AI recipe and diet planning assistant.
 
-2. Start the app
+[![Web App](https://img.shields.io/badge/Web%20App-flavourai.vercel.app-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://flavourai.vercel.app)
+[![Backend](https://img.shields.io/badge/Backend-FlavourAI-47A248?style=for-the-badge&logo=github&logoColor=white)](https://github.com/jatinpathania/AI-Driven-Recipe-and-Diet-Planning-Assistant)
 
-   ```bash
-   npx expo start
-   ```
+![Expo](https://img.shields.io/badge/Expo_SDK_58-000020?style=flat-square&logo=expo&logoColor=white)
+![React Native](https://img.shields.io/badge/React_Native-20232A?style=flat-square&logo=react&logoColor=61DAFB)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
+![Android](https://img.shields.io/badge/Android-3DDC84?style=flat-square&logo=android&logoColor=white)
+![iOS](https://img.shields.io/badge/iOS-000000?style=flat-square&logo=apple&logoColor=white)
 
-In the output, you'll find options to open the app in a
+> 🚧 **Early development** — the project is set up and connected to the backend; screens are being built.
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+</div>
 
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+---
 
-## Get a fresh project
+## ✨ What's coming
 
-When you're ready, run:
+| | |
+|---|---|
+| 🧠 **Kitchen AI chat** | Ask anything about cooking and get answers grounded in a curated recipe knowledge base. |
+| 🍳 **Recipe generator** | Turn the ingredients you have into a full recipe with steps, timings and nutrition. |
+| 🗓️ **Weekly meal plans** | Plan the week's dishes around what's in your kitchen and your diet. |
+| ⚖️ **Calorie tracking** | Log meals and keep an eye on your daily calorie goal. |
+| ❤️ **Recipes & favourites** | Your saved recipes, with photos, always at hand. |
+| 👩‍🍳 **Cooking mode** | Cook step by step with timers, hands-free. |
+
+---
+
+## 🛠️ Tech Stack
+
+| | |
+|---|---|
+| **Framework** | [Expo](https://expo.dev) SDK 58 · React Native · React 19 |
+| **Language** | TypeScript (strict) |
+| **Navigation** | [Expo Router](https://docs.expo.dev/router/introduction/) — file-based routes in `src/app/` |
+| **Backend** | FlavourAI Next.js API on Vercel (JWT auth) — [source](https://github.com/jatinpathania/AI-Driven-Recipe-and-Diet-Planning-Assistant) |
+| **Builds** | [EAS Build](https://docs.expo.dev/build/introduction/) for Android & iOS |
+
+---
+
+## 🚀 Getting Started
+
+### Prerequisites
+
+- Node.js 20+
+- The **Expo Go** app on your phone ([Android](https://play.google.com/store/apps/details?id=host.exp.exponent) · [iOS](https://apps.apple.com/app/expo-go/id982107779)), or an Android emulator / iOS simulator
+
+### Run it
 
 ```bash
-npm run reset-project
+git clone https://github.com/jatinpathania/FlavourAI-Mobile.git
+cd FlavourAI-Mobile
+npm install
+
+cp .env.example .env    # points the app at the live backend
+npx expo start
 ```
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+Scan the QR code with Expo Go (Android) or the Camera app (iOS), or press `a` for Android / `i` for iOS / `w` for web.
 
-### Other setup steps
+### Configuration
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+| Variable | Default | What it does |
+|---|---|---|
+| `EXPO_PUBLIC_API_URL` | `https://flavourai.vercel.app` | Backend the app talks to. Set it to your computer's LAN address (e.g. `http://192.168.1.20:3000`) to use a locally running backend. |
 
-## Learn more
+> ⚠️ Every `EXPO_PUBLIC_*` value is bundled into the app and readable by anyone. Never put API keys or secrets here — they stay on the backend.
 
-To learn more about developing your project with Expo, look at the following resources:
+### Scripts
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+| Command | What it does |
+|---|---|
+| `npm start` | Start the Expo dev server |
+| `npm run android` / `npm run ios` / `npm run web` | Start and open on a platform |
+| `npm run lint` | Lint |
+| `npx tsc --noEmit` | Type-check |
+| `npx expo install <package>` | Add a package (picks the version that matches the SDK) |
 
-## Join the community
+---
 
-Join our community of developers creating universal apps.
+## 📁 Project Structure
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+```
+├── src/
+│   ├── app/            # screens & layouts (Expo Router: every file is a route)
+│   └── lib/
+│       └── config.ts   # API base URL
+├── assets/             # app icon, splash screen, images
+├── app.json            # Expo config (name, icons, bundle id: com.flavourai.app)
+└── AGENTS.md           # project rules for AI coding assistants
+```
+
+---
+
+## 🗺️ Roadmap
+
+- [x] Expo project, routing, and backend config
+- [ ] Sign in / sign up (email + verification code)
+- [ ] Kitchen AI chat & recipe generator
+- [ ] Saved recipes & favourites
+- [ ] Weekly meal planner
+- [ ] Calorie log
+- [ ] Cooking mode with timers
+- [ ] Release builds on EAS
+
+---
+
+## 👥 Contributors
+
+- **Jatin Pathania** — Full-Stack Developer
+- **Vaibhav Kumar** — Full-Stack Developer
+
+<div align="center">
+
+---
+
+### ✨ Cook Smart. Eat Smart. Live Healthy.
+
+</div>
