@@ -8,6 +8,7 @@
 
 The native Android & iOS app for [FlavourAI](https://github.com/jatinpathania/AI-Driven-Recipe-and-Diet-Planning-Assistant) — the AI recipe and diet planning assistant.
 
+[![Download APK](https://img.shields.io/badge/Download-Android%20APK-3DDC84?style=for-the-badge&logo=android&logoColor=white)](https://github.com/jatinpathania/FlavourAI-Mobile/releases/latest/download/flavour-ai.apk)
 [![Web App](https://img.shields.io/badge/Web%20App-flavour--ai.vercel.app-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://flavour-ai.vercel.app)
 [![Backend](https://img.shields.io/badge/Backend-FlavourAI-47A248?style=for-the-badge&logo=github&logoColor=white)](https://github.com/jatinpathania/AI-Driven-Recipe-and-Diet-Planning-Assistant)
 
@@ -20,6 +21,18 @@ The native Android & iOS app for [FlavourAI](https://github.com/jatinpathania/AI
 > 🧪 **Feature complete** — every screen is built; next is testing the first APK on real phones.
 
 </div>
+
+---
+
+## 📲 Download
+
+**[Download the Android app (APK)](https://github.com/jatinpathania/FlavourAI-Mobile/releases/latest/download/flavour-ai.apk)**, about 116 MB. This link always gives the latest version; older ones are on the [releases page](https://github.com/jatinpathania/FlavourAI-Mobile/releases).
+
+1. Open the link on your Android phone and download the file.
+2. Open it and allow installs from this source if Android asks.
+3. If Play Protect shows a warning, choose **More details → Install anyway**. It can appear because the app isn't on the Play Store.
+
+To update, install the newer APK over the old one; your saved recipes and settings stay.
 
 ---
 
@@ -80,6 +93,15 @@ npx eas-cli@latest build -p android --profile preview     # gives a link to the 
 
 Open the link on the phone, download the APK and install it (Android asks to allow installs from this source).
 
+### Publish a new version
+
+Links from Expo expire, so the APK is shared through GitHub Releases. After a build finishes, copy its `.apk` link (`npx eas-cli@latest build:list` shows it) and push a version tag with that link as the message. [A workflow](.github/workflows/release-apk.yml) then creates the release.
+
+```bash
+git tag -a v1.0.1 -m "https://expo.dev/artifacts/eas/<id>.apk"
+git push origin v1.0.1
+```
+
 ### Configuration
 
 | Variable | Default | What it does |
@@ -126,7 +148,8 @@ Open the link on the phone, download the APK and install it (Android asks to all
 - [x] Weekly meal planner
 - [x] Calorie log
 - [x] Cooking mode with timers
-- [ ] Release builds on EAS
+- [x] Android APK on GitHub Releases
+- [ ] iOS build
 
 ---
 
