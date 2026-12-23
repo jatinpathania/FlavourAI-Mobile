@@ -44,3 +44,6 @@ example
 
 # local env (only public EXPO_PUBLIC_ values, see .env.example)
 .env
+
+# personal Claude Code settings (machine-specific paths)
+.claude/settings.local.json
