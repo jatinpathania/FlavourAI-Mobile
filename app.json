@@ -55,6 +55,12 @@
       "typedRoutes": true,
       "reactCompiler": true
     },
-    "backgroundColor": "#070b09"
+    "backgroundColor": "#070b09",
+    "extra": {
+      "eas": {
+        "projectId": "fe38ef7e-313d-46da-8b40-9fe234471a2b"
+      }
+    },
+    "owner": "flavour-ai"
   }
 }

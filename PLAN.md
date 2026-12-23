@@ -203,7 +203,7 @@ Base: `API_URL` + `/api`. Authed requests send `Authorization: Bearer <token>`. 
   - Checked at 320×568 in both themes (web export). Not yet checked on a phone: haptics, large system font, TalkBack/VoiceOver.
 - [x] `eas.json` (development, preview = installable APK, production = store bundle)
   - The development profile needs `npx expo install expo-dev-client` first.
-- [ ] EAS project: `npx eas-cli@latest login`, then `npx eas-cli@latest init` (needs the owner's Expo account)
+- [x] EAS project: `npx eas-cli@latest login`, then `npx eas-cli@latest init` (needs the owner's Expo account)
 - [ ] Preview APK on a real Android phone: `npx eas-cli@latest build -p android --profile preview`
 
 ---
