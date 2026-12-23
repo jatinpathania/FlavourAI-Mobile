@@ -1,0 +1,38 @@
+# Publishes an APK built on EAS as a GitHub Release.
+# Push an annotated tag whose message contains the APK link from Expo:
+#   git tag -a v1.0.1 -m "https://expo.dev/artifacts/eas/<id>.apk"
+#   git push origin v1.0.1
+name: release apk
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      TAG: ${{ github.ref_name }}
+    steps:
+      - name: Download the APK from Expo
+        run: |
+          set -euo pipefail
+          sha=$(gh api "repos/$GH_REPO/git/ref/tags/$TAG" --jq .object.sha)
+          message=$(gh api "repos/$GH_REPO/git/tags/$sha" --jq .message)
+          url=$(grep -oE 'https://expo\.dev/artifacts/eas/[A-Za-z0-9_-]+\.apk' <<< "$message" | head -n 1)
+          curl -fsSL --retry 3 -o flavour-ai.apk "$url"
+          unzip -tq flavour-ai.apk
+          sha256sum flavour-ai.apk
+
+      # The file name stays the same so releases/latest/download/flavour-ai.apk always works.
+      - name: Create the release
+        run: |
+          gh release create "$TAG" flavour-ai.apk --verify-tag --latest \
+            --title "Flavour AI $TAG" \
+            --notes "Android app. Download **flavour-ai.apk** below, open it on your phone and allow installs from this source if Android asks."
