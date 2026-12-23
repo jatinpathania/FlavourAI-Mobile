@@ -8,14 +8,16 @@ Expo SDK 58 + React Native + TypeScript (strict), Expo Router with file-based ro
 This app is a client of the FlavourAI Next.js backend. The backend source is in the sibling repo
 `../AI-Driven-Recipe-and-Diet-Planning-Assistant` — read its route files instead of guessing what an endpoint returns.
 
-## Status
+## Status & plan
 
-Early scaffold: only `src/app/_layout.tsx`, `src/app/index.tsx` (placeholder) and `src/lib/config.ts` exist so far.
-Planned screens mirror the web app: Kitchen AI chat, recipes & favourites, meal plans, calorie log, cooking sessions, profile.
+**Read [PLAN.md](PLAN.md) before starting any feature.** It holds the screens, navigation, design tokens, the API routes each
+screen uses, what stays on-device vs. on the server, and the build order. Work on the next unchecked task, and tick it off when done.
+
+The backend repo is added as an extra working directory (`.claude/settings.local.json`), so its files can be read without prompts.
 
 ## Backend API
 
-- Base URL: `API_URL` from `src/lib/config.ts` (`EXPO_PUBLIC_API_URL`, defaults to https://flavourai.vercel.app). All routes are under `/api/...`.
+- Base URL: `API_URL` from `src/lib/config.ts` (`EXPO_PUBLIC_API_URL`, defaults to https://flavour-ai.vercel.app). All routes are under `/api/...`.
 - Never hardcode the URL elsewhere, and never put server secrets in this app — anything `EXPO_PUBLIC_*` ships inside the app bundle.
 - Auth: `POST /api/auth/login` with `{ emailOrUsername, password }` → token at `data.token`. Send it as `Authorization: Bearer <token>` on every authed request.
   Tokens last 14 days; treat a 401 as "signed out" and send the user back to login.

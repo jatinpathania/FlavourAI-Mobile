@@ -8,7 +8,7 @@
 
 The native Android & iOS app for [FlavourAI](https://github.com/jatinpathania/AI-Driven-Recipe-and-Diet-Planning-Assistant) — the AI recipe and diet planning assistant.
 
-[![Web App](https://img.shields.io/badge/Web%20App-flavourai.vercel.app-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://flavourai.vercel.app)
+[![Web App](https://img.shields.io/badge/Web%20App-flavour--ai.vercel.app-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://flavour-ai.vercel.app)
 [![Backend](https://img.shields.io/badge/Backend-FlavourAI-47A248?style=for-the-badge&logo=github&logoColor=white)](https://github.com/jatinpathania/AI-Driven-Recipe-and-Diet-Planning-Assistant)
 
 ![Expo](https://img.shields.io/badge/Expo_SDK_58-000020?style=flat-square&logo=expo&logoColor=white)
@@ -17,13 +17,13 @@ The native Android & iOS app for [FlavourAI](https://github.com/jatinpathania/AI
 ![Android](https://img.shields.io/badge/Android-3DDC84?style=flat-square&logo=android&logoColor=white)
 ![iOS](https://img.shields.io/badge/iOS-000000?style=flat-square&logo=apple&logoColor=white)
 
-> 🚧 **Early development** — the project is set up and connected to the backend; screens are being built.
+> 🧪 **Feature complete** — every screen is built; next is testing the first APK on real phones.
 
 </div>
 
 ---
 
-## ✨ What's coming
+## ✨ Features
 
 | | |
 |---|---|
@@ -68,11 +68,23 @@ npx expo start
 
 Scan the QR code with Expo Go (Android) or the Camera app (iOS), or press `a` for Android / `i` for iOS / `w` for web.
 
+### Build an Android APK
+
+APKs are built in the cloud with [EAS Build](https://docs.expo.dev/build/introduction/), so Android Studio isn't needed. You need a free [Expo account](https://expo.dev/signup).
+
+```bash
+npx eas-cli@latest login
+npx eas-cli@latest init                                   # first time only
+npx eas-cli@latest build -p android --profile preview     # gives a link to the .apk
+```
+
+Open the link on the phone, download the APK and install it (Android asks to allow installs from this source).
+
 ### Configuration
 
 | Variable | Default | What it does |
 |---|---|---|
-| `EXPO_PUBLIC_API_URL` | `https://flavourai.vercel.app` | Backend the app talks to. Set it to your computer's LAN address (e.g. `http://192.168.1.20:3000`) to use a locally running backend. |
+| `EXPO_PUBLIC_API_URL` | `https://flavour-ai.vercel.app` | Backend the app talks to. Set it to your computer's LAN address (e.g. `http://192.168.1.20:3000`) to use a locally running backend. |
 
 > ⚠️ Every `EXPO_PUBLIC_*` value is bundled into the app and readable by anyone. Never put API keys or secrets here — they stay on the backend.
 
@@ -93,10 +105,13 @@ Scan the QR code with Expo Go (Android) or the Camera app (iOS), or press `a` fo
 ```
 ├── src/
 │   ├── app/            # screens & layouts (Expo Router: every file is a route)
-│   └── lib/
-│       └── config.ts   # API base URL
+│   ├── components/     # shared UI
+│   ├── features/       # chat, recipes, meal plan, calories, auth
+│   ├── lib/            # API client, session, on-device data (config.ts: API base URL)
+│   └── theme/          # colours, fonts, spacing
 ├── assets/             # app icon, splash screen, images
 ├── app.json            # Expo config (name, icons, bundle id: com.flavourai.app)
+├── eas.json            # build profiles (preview = APK)
 └── AGENTS.md           # project rules for AI coding assistants
 ```
 
@@ -105,12 +120,12 @@ Scan the QR code with Expo Go (Android) or the Camera app (iOS), or press `a` fo
 ## 🗺️ Roadmap
 
 - [x] Expo project, routing, and backend config
-- [ ] Sign in / sign up (email + verification code)
-- [ ] Kitchen AI chat & recipe generator
-- [ ] Saved recipes & favourites
-- [ ] Weekly meal planner
-- [ ] Calorie log
-- [ ] Cooking mode with timers
+- [x] Sign in / sign up (email + verification code)
+- [x] Kitchen AI chat & recipe generator
+- [x] Saved recipes & favourites
+- [x] Weekly meal planner
+- [x] Calorie log
+- [x] Cooking mode with timers
 - [ ] Release builds on EAS
 
 ---
