@@ -33,6 +33,8 @@ export const KEYS = {
   guestPrompts: 'flavour:guest-prompts',
   /** Chat transcript. Per person: cleared on sign-out. */
   chat: 'flavour:chat',
+  /** Mobile only: true once the first-run setup was finished or skipped on this phone. */
+  onboarded: 'flavour:onboarded',
   /** Mobile only: the signed-in user's profile, so the app starts offline. The token lives in SecureStore. */
   user: 'flavourai_user',
 } as const;

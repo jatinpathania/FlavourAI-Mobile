@@ -51,6 +51,9 @@ export const authApi = {
   login: (emailOrUsername: string, password: string) =>
     post<ApiEnvelope<SignedInUser>>('/auth/login', { emailOrUsername, password }).then(withToken),
 
+  /** Google sign-in: trades the ID token from the native Google sign-in for our own token. Makes the account on first use. */
+  google: (idToken: string) => post<ApiEnvelope<SignedInUser>>('/auth/google', { idToken }).then(withToken),
+
   me: (signal?: AbortSignal) => apiRequest<ApiEnvelope<User>>('/auth/me', { signal }).then((r) => r.data),
 
   /** The username is fixed; only these two can change. */

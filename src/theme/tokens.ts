@@ -34,14 +34,14 @@ export const fontAssets = {
 
 /** Text presets. Add a colour at the call site (`theme.colors.textMain` / `textMuted`). */
 export const typography = {
-  display: { fontFamily: fonts.extrabold, fontSize: 30, lineHeight: 36, letterSpacing: -0.6 },
-  title: { fontFamily: fonts.extrabold, fontSize: 24, lineHeight: 30, letterSpacing: -0.4 },
-  heading: { fontFamily: fonts.bold, fontSize: 18, lineHeight: 24, letterSpacing: -0.2 },
-  body: { fontFamily: fonts.regular, fontSize: 15, lineHeight: 22 },
-  bodyStrong: { fontFamily: fonts.semibold, fontSize: 15, lineHeight: 22 },
-  caption: { fontFamily: fonts.medium, fontSize: 13, lineHeight: 18 },
+  display: { fontFamily: fonts.extrabold, fontSize: 26, lineHeight: 32, letterSpacing: -0.5 },
+  title: { fontFamily: fonts.extrabold, fontSize: 21, lineHeight: 27, letterSpacing: -0.3 },
+  heading: { fontFamily: fonts.bold, fontSize: 16, lineHeight: 22, letterSpacing: -0.2 },
+  body: { fontFamily: fonts.regular, fontSize: 14, lineHeight: 21 },
+  bodyStrong: { fontFamily: fonts.semibold, fontSize: 14, lineHeight: 21 },
+  caption: { fontFamily: fonts.medium, fontSize: 12, lineHeight: 17 },
   label: { fontFamily: fonts.bold, fontSize: 11, lineHeight: 14, letterSpacing: 0.8, textTransform: 'uppercase' },
-  button: { fontFamily: fonts.bold, fontSize: 15, lineHeight: 20 },
+  button: { fontFamily: fonts.bold, fontSize: 14, lineHeight: 20 },
 } satisfies Record<string, TextStyle>;
 
 export const spacing = {

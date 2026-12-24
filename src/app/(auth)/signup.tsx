@@ -7,6 +7,7 @@ import { Icon } from '@/components/ui/Icon';
 import { Notice } from '@/components/ui/Notice';
 import { TextField } from '@/components/ui/TextField';
 import { AuthFooter, AuthHeading, AuthScreen } from '@/features/auth/AuthScreen';
+import { GoogleButton } from '@/features/auth/GoogleButton';
 import { ApiError, errorMessage } from '@/lib/api';
 import { authApi, EMAIL_RE, PASSWORD_MAX, PASSWORD_MIN, USERNAME_RE } from '@/lib/auth-api';
 
@@ -155,6 +156,8 @@ export default function SignupScreen() {
           Sign in instead
         </Button>
       ) : null}
+
+      <GoogleButton onError={(message) => setError(message ? { message } : null)} />
 
       <AuthFooter question="Already have an account?" action="Sign in" onPress={() => router.dismissTo('/login')} />
     </AuthScreen>

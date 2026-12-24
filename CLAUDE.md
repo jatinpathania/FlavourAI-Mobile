@@ -22,7 +22,7 @@ The backend repo is added as an extra working directory (`.claude/settings.local
 - Auth: `POST /api/auth/login` with `{ emailOrUsername, password }` → token at `data.token`. Send it as `Authorization: Bearer <token>` on every authed request.
   Tokens last 14 days; treat a 401 as "signed out" and send the user back to login.
 - Store the token in `expo-secure-store`, not AsyncStorage.
-- Google sign-in on the web uses NextAuth cookies, which don't carry over to the app; use email/password (JWT) unless a mobile Google flow is built on the backend first.
+- Google sign-in on the web uses NextAuth cookies, which don't carry over to the app. The app uses native Google sign-in instead and trades Google's ID token for the same JWT: `POST /api/auth/google` with `{ idToken }` (`src/lib/google-signin.ts`). It needs an installed build; it is not in Expo Go.
 - Responses are mostly `{ success, message, data }`; on failure `success` is `false` and `message` is user-readable. Some AI routes (e.g. `chat/plan-week`) differ — check the route file and rely on the HTTP status, not just `success`.
 - Guests get 3 free AI prompts, counted by a cookie on the backend.
 

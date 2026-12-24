@@ -20,6 +20,8 @@ export type Settings = {
   avoid: string[];
   /** Cook mode starts a step's timer by itself when you reach that step. */
   autoStepTimers: boolean;
+  /** Mobile only: a notification at each meal time when something is planned (`meal-reminders.ts`). */
+  mealReminders: boolean;
 };
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -30,6 +32,7 @@ export const DEFAULT_SETTINGS: Settings = {
   maxCookTime: 60,
   avoid: [],
   autoStepTimers: true,
+  mealReminders: false,
 };
 
 const merge = (stored: Partial<Settings> | null): Settings =>
@@ -58,6 +61,16 @@ export const SKILLS: { id: Skill; label: string; hint: string }[] = [
   { id: 'beginner', label: 'Beginner', hint: 'Extra detail in every step' },
   { id: 'intermediate', label: 'Intermediate', hint: 'Balanced instructions' },
   { id: 'confident', label: 'Confident', hint: 'Short, to the point' },
+];
+
+/** Choices for "longest cook time"; 0 = no limit. */
+export const COOK_TIMES: { minutes: number; label: string }[] = [
+  { minutes: 15, label: '15 min' },
+  { minutes: 30, label: '30 min' },
+  { minutes: 45, label: '45 min' },
+  { minutes: 60, label: '1 hour' },
+  { minutes: 90, label: '1½ hours' },
+  { minutes: 0, label: 'No limit' },
 ];
 
 export const ALLERGENS = ['Peanuts', 'Tree nuts', 'Dairy', 'Eggs', 'Gluten', 'Shellfish', 'Soy', 'Sesame'];

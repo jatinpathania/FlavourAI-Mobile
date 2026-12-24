@@ -23,7 +23,7 @@ web components (Tailwind, Radix, Framer Motion, localStorage) don't port; rebuil
 2. **Don't use** `/api/calories*`, `/api/meal-plans*`, `/api/cooking-sessions*` or `/api/recipes` yet — the web app doesn't either, and mobile keeps that data on the
    device to match. (The first three were secured in Dec 2026: they now require a Bearer token, scope everything to that user, and return
    `{ success, data }`. They're the starting point for cloud sync later.)
-3. **Auth = email/password JWT.** Token in `expo-secure-store`. Google sign-in is out of scope until the backend has a mobile flow.
+3. **Auth = email/password JWT**, or Google sign-in traded for the same JWT (`POST /auth/google`, see the feedback round below). Token in `expo-secure-store`.
 4. **Guests** can use the app with 3 free AI prompts (the backend counts them with a cookie). On native, check early that the cookie
    persists between requests; if it doesn't, require sign-in before AI features instead.
    *Status:* requests send `credentials: 'include'`, and the on-device mirror (`guest-quota.ts`) enforces the limit even if the cookie
@@ -207,6 +207,26 @@ Base: `API_URL` + `/api`. Authed requests send `Authorization: Bearer <token>`. 
 - [ ] Preview APK on a real Android phone: `npx eas-cli@latest build -p android --profile preview`
 
 ---
+
+## Feedback round — 23 Dec 2026
+
+Progress: 7 of 9 done · `███████░░` (3 is built and waits on setup outside the code; 6 is parked)
+
+- [x] **1. Launch logo stays longer** — `src/components/LaunchScreen.tsx`: the logo with a loading bar takes over from the native splash and stays at least `MIN_LAUNCH_MS` (2.2 s), then fades into the app.
+- [x] **2. Smaller text** — the type scale in `src/theme/tokens.ts` is one step down (display 30→26, title 24→21, heading 18→16, body 15→14, caption 13→12, button 15→14).
+- [ ] **3. Google sign-in** — built, not yet working end to end. App: "Continue with Google" on login and sign-up (`GoogleButton`, `src/lib/google-signin.ts`, `@react-native-google-signin/google-signin`). Backend: `POST /api/auth/google` verifies Google's ID token and returns our JWT. Still needed:
+  1. Google Cloud project 816303022321 (the one the website's Google login uses): an OAuth client of type **Android**, package `com.flavourai.app`, SHA-1 `F6:8A:6F:08:03:8B:2E:BA:D1:5F:4D:EC:19:D9:7F:47:C5:75:6F:75` (the EAS keystore, read from the v1.0.0 APK).
+  2. Deploy the backend with the new route.
+  3. A new build: the library is native code, so the v1.0.0 APK and Expo Go don't have it.
+  - Not done for iOS: that needs an iOS OAuth client and the library's config plugin with `iosUrlScheme` in `app.json`.
+- [x] **4. AI replies too small** — the avatar moved above the reply, so recipe cards and long answers use the full width; short answers get a bubble at least half the screen wide (`MessageBubble.tsx`). To confirm on a phone.
+- [x] **5. First-run onboarding** — `OnboardingGate` (`src/features/onboarding/`): welcome, diet, foods to avoid, cooking confidence + cook time; once per phone (`flavour:onboarded`), skippable, saves into Settings.
+- [ ] **6. Supabase next to MongoDB** — to be scoped: what should live in Supabase?
+- [x] **7. Finding: is saving chat history worth it?** — recommendation: not on the server for now. The transcript stays on the phone; what is worth keeping (recipes, plans) is saved on its own and is what cloud sync should carry.
+- [x] **8. Contact / support** — Me → Help & support (`/support`): FAQ + "Email us" (theflavourai@gmail.com, `SUPPORT_EMAIL` in `src/lib/config.ts`) with app and device details filled in.
+- [x] **9. Notifications: meal reminders** — a notification at each meal time (8:00, 12:30, 16:30, 19:00) when a meal is planned and not ticked off; tapping it opens that day's plan. Off by default: turned on from the Plan tab's prompt or Settings → Notifications. These are local notifications scheduled on the phone from the plan (`src/lib/meal-reminders.ts`, `useMealReminders`), so no server or Firebase is involved. Server-sent push (news, offers) is still to be decided, and would need Firebase credentials on EAS plus a backend route for push tokens.
+
+Not yet checked on a phone: tasks 1, 2, 4, 5 and 8 were checked in the web build only; Google sign-in and meal reminders can't run on the web at all, so they are untested beyond type-check, lint and an Android bundle.
 
 ## Later / needs backend work first
 - Cloud sync of recipes, plans and calories (secure the unauthenticated routes, or new authed endpoints)

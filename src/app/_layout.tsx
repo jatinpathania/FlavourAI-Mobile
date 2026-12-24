@@ -1,17 +1,20 @@
 import { useFonts } from 'expo-font';
 import { Stack, type ErrorBoundaryProps } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
-import { useEffect } from 'react';
+import { useEffect, useState, useSyncExternalStore } from 'react';
 
 import { GuestGate } from '@/components/GuestGate';
+import { LaunchScreen } from '@/components/LaunchScreen';
 import { ScreenError } from '@/components/ScreenError';
 import { Toaster } from '@/components/ui/Toast';
+import { OnboardingGate } from '@/features/onboarding/OnboardingScreen';
 import { seedKitchen } from '@/lib/recipes';
 import { restoreSession, useSession } from '@/lib/session';
 import { fontAssets, ThemeProvider, useTheme } from '@/theme';
 
-// Keep the splash up until fonts are loaded and the saved session is read,
-// so text never flashes in the system font and the login screen never flashes for signed-in users.
+// The native splash stays up until LaunchScreen (same logo, plus a loading bar) has drawn over it.
+// LaunchScreen then covers the app until fonts are loaded and the saved session is read, so text never
+// flashes in the system font and the login screen never flashes for signed-in users.
 SplashScreen.preventAutoHideAsync();
 void restoreSession();
 // First launch: the sample recipes, as on the web.
@@ -32,27 +35,32 @@ export function ErrorBoundary(props: ErrorBoundaryProps) {
   );
 }
 
+const noSubscription = () => () => {};
+
 export default function RootLayout() {
   const [fontsLoaded, fontError] = useFonts(fontAssets);
   const { status } = useSession();
-  const ready = (fontsLoaded || fontError !== null) && status !== 'loading';
+  // Web only: the server renders just the launch screen, so the first render in the browser must too.
+  const hydrated = useSyncExternalStore(noSubscription, () => true, () => false);
+  const ready = hydrated && (fontsLoaded || fontError !== null) && status !== 'loading';
+  const [launching, setLaunching] = useState(true);
 
   useEffect(() => {
     if (fontError) console.warn('Plus Jakarta Sans failed to load; using the system font.', fontError);
   }, [fontError]);
 
-  useEffect(() => {
-    if (ready) SplashScreen.hide();
-  }, [ready]);
-
-  if (!ready) return null;
-
   return (
-    <ThemeProvider>
-      <RootNavigator />
-      <GuestGate />
-      <Toaster />
-    </ThemeProvider>
+    <>
+      {ready ? (
+        <ThemeProvider>
+          <RootNavigator />
+          <GuestGate />
+          <Toaster />
+          <OnboardingGate />
+        </ThemeProvider>
+      ) : null}
+      {launching ? <LaunchScreen ready={ready} onDone={() => setLaunching(false)} /> : null}
+    </>
   );
 }
 
@@ -75,6 +83,7 @@ function RootNavigator() {
         <Stack.Screen name="plan-meal" options={{ presentation: 'modal' }} />
         <Stack.Screen name="shopping" />
         <Stack.Screen name="settings" />
+        <Stack.Screen name="support" />
       </Stack.Protected>
       <Stack.Protected guard={status === 'signedIn'}>
         <Stack.Screen name="edit-profile" options={{ presentation: 'modal' }} />

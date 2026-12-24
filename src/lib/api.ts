@@ -103,7 +103,7 @@ export type RequestOptions = {
 };
 
 // On these, 401 means "wrong password", not "session expired".
-const CREDENTIAL_ROUTES = ['/auth/login', '/auth/signup', '/auth/password'];
+const CREDENTIAL_ROUTES = ['/auth/login', '/auth/google', '/auth/signup', '/auth/password'];
 
 const statusMessage = (status: number): string => {
   if (status === 401) return 'Please sign in again.';

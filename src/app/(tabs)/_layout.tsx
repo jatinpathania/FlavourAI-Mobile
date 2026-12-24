@@ -1,5 +1,6 @@
 import { NativeTabs } from 'expo-router/native-tabs';
 
+import { useMealReminders } from '@/features/plan/useMealReminders';
 import { useRecipePhotoLookups } from '@/lib/recipe-photos';
 import { useTimerTicker } from '@/lib/timers';
 import { useTheme } from '@/theme';
@@ -10,6 +11,8 @@ export default function TabsLayout() {
   useRecipePhotoLookups();
   // Finishes kitchen timers that ran out, and says so in the app.
   useTimerTicker();
+  // Meal-time notifications follow the meal plan.
+  useMealReminders();
 
   return (
     <NativeTabs

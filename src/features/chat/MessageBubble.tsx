@@ -13,22 +13,22 @@ import { retryChat, type ChatMessage } from './chat-store';
 import { ChatRecipeCard } from './ChatRecipeCard';
 
 /** The AI's round avatar (web: AIAvatar). */
-export function AIAvatar() {
+export function AIAvatar({ size = 32 }: { size?: number }) {
   const { colors } = useTheme();
   return (
     <View
       accessibilityElementsHidden
       importantForAccessibility="no-hide-descendants"
       style={{
-        width: 32,
-        height: 32,
-        borderRadius: 16,
+        width: size,
+        height: size,
+        borderRadius: size / 2,
         alignItems: 'center',
         justifyContent: 'center',
         backgroundColor: colors.brand,
         backgroundImage: `linear-gradient(135deg, ${colors.brandHover}, ${colors.brand})`,
       }}>
-      <Icon ios="sparkles" android="auto_awesome" size={16} color={colors.onBrand} />
+      <Icon ios="sparkles" android="auto_awesome" size={size / 2} color={colors.onBrand} />
     </View>
   );
 }
@@ -77,15 +77,21 @@ function MessageBubbleView({ message, userInitial }: MessageBubbleProps) {
   const tone = message.error ? 'error' : message.offTopic ? 'offTopic' : 'normal';
 
   return (
-    <View style={{ flexDirection: 'row', gap: spacing.sm }}>
-      <AIAvatar />
-      <View style={{ flex: 1, minWidth: 0 }}>
+    // The avatar sits above the reply, not beside it, so recipe cards and long answers get the full width of the screen.
+    <View style={{ gap: spacing.sm }}>
+      <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm }}>
+        <AIAvatar size={24} />
+        <Text style={[type.label, { color: colors.textMuted }]}>Kitchen AI</Text>
+      </View>
+      <View>
         {recipe ? (
           <ChatRecipeCard recipe={recipe} />
         ) : (
           <View
             style={{
               alignSelf: 'flex-start',
+              // Short answers ("Yes.") still get a proper bubble instead of a tiny pill.
+              minWidth: '50%',
               maxWidth: '100%',
               gap: spacing.md,
               paddingHorizontal: spacing.lg,

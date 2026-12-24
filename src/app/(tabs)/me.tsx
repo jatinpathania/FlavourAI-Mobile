@@ -219,6 +219,7 @@ function LinksCard() {
         <LinkRow ios="cart" android="shopping_cart" label="Shopping list" badge={toBuy ? `${toBuy} to buy` : undefined} onPress={() => router.push('/shopping')} />
         <LinkRow ios="timer" android="timer" label="Timers" badge={running ? `${running} running` : undefined} onPress={() => router.push('/timers')} />
         <LinkRow ios="gearshape" android="settings" label="Settings" onPress={() => router.push('/settings')} />
+        <LinkRow ios="questionmark.circle" android="help" label="Help & support" onPress={() => router.push('/support')} />
       </View>
     </Card>
   );

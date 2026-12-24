@@ -7,6 +7,7 @@ import { Icon } from '@/components/ui/Icon';
 import { Notice } from '@/components/ui/Notice';
 import { TextField } from '@/components/ui/TextField';
 import { AuthFooter, AuthHeading, AuthScreen } from '@/features/auth/AuthScreen';
+import { GoogleButton } from '@/features/auth/GoogleButton';
 import { errorMessage } from '@/lib/api';
 import { authApi, PASSWORD_MIN } from '@/lib/auth-api';
 import { GUEST_PROMPT_LIMIT } from '@/lib/guest-quota';
@@ -104,6 +105,8 @@ export default function LoginScreen() {
       <Button onPress={submit} loading={loading} loadingLabel="Signing in">
         Sign in
       </Button>
+
+      <GoogleButton onError={setError} />
 
       <AuthFooter question="New to Flavour.AI?" action="Create an account" onPress={() => router.push('/signup')} />
 

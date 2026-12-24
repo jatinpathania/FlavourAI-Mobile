@@ -44,6 +44,9 @@ export const isMealSlot = (v: unknown): v is MealSlot => (MEAL_SLOTS as readonly
 
 /* ── Reading ──────────────────────────────────────────────────────────── */
 
+/** The plan as it is now, outside React. */
+export const getMealPlan = (): MealPlan => readPlan();
+
 export const useMealPlan = (): MealPlan => asPlan(useStored<MealPlan>(KEYS.mealPlan, NO_PLAN));
 
 export const dayPlan = (plan: MealPlan, day: string): DayPlan => (isObject(plan[day]) ? plan[day] : NO_DAY);

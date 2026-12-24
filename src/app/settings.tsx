@@ -11,18 +11,18 @@ import { TextField } from '@/components/ui/TextField';
 import { toast } from '@/components/ui/Toast';
 import { GoalSheet } from '@/features/calories/GoalSheet';
 import { haptics } from '@/lib/haptics';
+import { MEAL_TIMES, setMealReminders } from '@/lib/meal-reminders';
 import { resetKitchen } from '@/lib/reset-kitchen';
-import { ALLERGENS, AVOID_MAX_LENGTH, DIETS, MAX_AVOID, SKILLS, updateSettings, useSettings } from '@/lib/settings';
+import { ALLERGENS, AVOID_MAX_LENGTH, COOK_TIMES, DIETS, MAX_AVOID, SKILLS, updateSettings, useSettings } from '@/lib/settings';
 import { useTheme } from '@/theme';
 
-const COOK_TIMES = [
-  { minutes: 15, label: '15 min' },
-  { minutes: 30, label: '30 min' },
-  { minutes: 45, label: '45 min' },
-  { minutes: 60, label: '1 hour' },
-  { minutes: 90, label: '1½ hours' },
-  { minutes: 0, label: 'No limit' },
-];
+const clock = ({ hour, minute }: { hour: number; minute: number }) =>
+  `${hour % 12 || 12}${minute ? `:${String(minute).padStart(2, '0')}` : ''} ${hour < 12 ? 'am' : 'pm'}`;
+/** "8 am, 12:30 pm, 4:30 pm and 7 pm" */
+const REMINDER_TIMES = Object.values(MEAL_TIMES)
+  .map(clock)
+  .join(', ')
+  .replace(/, ([^,]*)$/, ' and $1');
 
 /** Kitchen preferences (web: app/kitchen/settings). Every AI call sends diet, avoid, skill, units and cook time. */
 export default function SettingsScreen() {
@@ -54,6 +54,11 @@ export default function SettingsScreen() {
     const known = [...ALLERGENS, ...avoid].find((a) => a.toLowerCase() === name.toLowerCase());
     if (!known || !avoid.includes(known)) toggleAvoid(known ?? name);
     setFood('');
+  };
+
+  const toggleReminders = async (on: boolean) => {
+    const ok = await setMealReminders(on);
+    if (on && !ok) toast('Allow notifications for Flavour AI in your phone’s settings to get meal reminders.', { tone: 'error' });
   };
 
   const confirmReset = () =>
@@ -181,6 +186,25 @@ export default function SettingsScreen() {
               accessibilityLabel="Start step timers automatically"
               value={settings.autoStepTimers}
               onValueChange={(autoStepTimers) => updateSettings({ autoStepTimers })}
+              trackColor={{ true: colors.brand, false: colors.borderLight }}
+              thumbColor="#ffffff"
+              ios_backgroundColor={colors.borderLight}
+            />
+          </View>
+        </Section>
+
+        <Section title="Notifications" hint="Kitchen timers always ring when they finish.">
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md }}>
+            <View style={{ flex: 1 }}>
+              <Text style={[type.bodyStrong, { color: colors.textMain }]}>Meal reminders</Text>
+              <Text style={[type.caption, { color: colors.textMuted }]}>
+                A nudge at {REMINDER_TIMES} when a meal is on your plan
+              </Text>
+            </View>
+            <Switch
+              accessibilityLabel="Meal reminders"
+              value={settings.mealReminders}
+              onValueChange={toggleReminders}
               trackColor={{ true: colors.brand, false: colors.borderLight }}
               thumbColor="#ffffff"
               ios_backgroundColor={colors.borderLight}

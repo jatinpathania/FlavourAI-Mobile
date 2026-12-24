@@ -1,6 +1,6 @@
 import { router } from 'expo-router';
 import { useState } from 'react';
-import { Pressable, Text, View } from 'react-native';
+import { Platform, Pressable, Text, View } from 'react-native';
 
 import { Button } from '@/components/ui/Button';
 import { Icon } from '@/components/ui/Icon';
@@ -26,6 +26,7 @@ import {
   useMealPlan,
   type PlannedMeal,
 } from '@/lib/meal-plan';
+import { setMealReminders } from '@/lib/meal-reminders';
 import { goToTab } from '@/lib/navigation';
 import { addShoppingItems, recipeKey, useRecipes } from '@/lib/recipes';
 import { useSettings } from '@/lib/settings';
@@ -46,6 +47,13 @@ export default function PlanScreen() {
   const selected = usePlanDay() ?? today;
   /** The day being planned by AI, so the button only spins on that day. */
   const [filling, setFilling] = useState<string | null>(null);
+
+  const turnOnReminders = async () => {
+    const ok = await setMealReminders(true);
+    toast(ok ? 'Meal reminders are on' : 'Allow notifications for Flavour AI in your phone’s settings to get meal reminders.', {
+      tone: ok ? 'success' : 'error',
+    });
+  };
 
   const week = weekOf(selected);
   const thisWeek = week.includes(today);
@@ -107,6 +115,28 @@ export default function PlanScreen() {
 
   return (
     <TabScreen title="Meal plan">
+      {/* Offered once there is something to be reminded of; it goes away when turned on (Settings turns it off again). */}
+      {Platform.OS !== 'web' && !settings.mealReminders && weekMeals.length > 0 ? (
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel="Turn on meal reminders"
+          accessibilityHint="Sends a notification at meal times when something is planned"
+          onPress={turnOnReminders}
+          style={({ pressed }) => ({
+            flexDirection: 'row',
+            alignItems: 'center',
+            gap: spacing.md,
+            padding: spacing.md,
+            borderRadius: radius.lg,
+            borderWidth: 1,
+            borderColor: pressed ? colors.brand : colors.brandGlow,
+            backgroundColor: colors.brandLight,
+          })}>
+          <Icon ios="bell" android="notifications" color={colors.brandText} />
+          <Text style={[type.caption, { flex: 1, color: colors.textMain }]}>Get a reminder when it’s time for a planned meal</Text>
+          <Text style={[type.button, { color: colors.brandText }]}>Turn on</Text>
+        </Pressable>
+      ) : null}
       <View style={{ gap: spacing.md }}>
         <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
           <IconButton ios="chevron.left" android="chevron_left" label="Previous week" onPress={() => moveWeek(-1)} />
